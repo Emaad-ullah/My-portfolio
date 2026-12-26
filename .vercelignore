@@ -1,0 +1,11 @@
+.aws/
+.agents/
+.codex/
+.playwright-cli/
+furniture/
+output/
+client/dist/
+test-results/
+playwright-report/
+.env
+.env.*

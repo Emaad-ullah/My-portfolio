@@ -48,7 +48,11 @@ Geist and IBM Plex Mono are self-hosted through Fontsource. The hero imports ind
 
 ## Production deployment
 
-Host `client/dist` on a static host after `npm run build`. Host `server/` in a Node-capable environment, configure `MONGODB_URI`, `PORT`, `NODE_ENV=production`, and `CLIENT_ORIGIN` to the frontend origin. Set `VITE_API_URL` to the public API origin **before building** the client (or configure your host to proxy `/api` to Express). Use HTTPS. Do not place database secrets in client environment variables.
+Deploy the repository root as one Vercel project. `vercel.json` defines a Vite `client` service and an Express `server` service. Requests under `/api/` go to Express; all other paths go to the client. The browser requests `/api/projects` and `/api/services` on the same origin, so no `VITE_API_URL` or service binding is needed.
+
+Without `MONGODB_URI`, the Vercel entry point serves the published projects and services from `shared/content.js`. The health endpoint reports `source: bundled` in this mode. Set `MONGODB_URI` in the Vercel project environment to enable database reads. Do not put database credentials in client build variables. To test the services together locally, run `vercel dev` from the repository root.
+
+For other hosting providers, build `client/` with `npm run build -w client` and host `client/dist` as static files. Run the Express server from `server/` with a reachable MongoDB database and configure `MONGODB_URI`, `PORT`, `NODE_ENV=production`, and `CLIENT_ORIGIN`. If the API has a different origin, set `VITE_API_URL` before building the client. Use HTTPS.
 
 Sites' Worker runtime does not run a conventional Express/Mongoose server, so this project retains the explicitly requested MERN architecture and is not deployed there.
 

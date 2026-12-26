@@ -9,6 +9,9 @@ app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json({ limit: '10kb' }));
 app.get('/api/health', (req, res) => {
+  if (req.app.locals.bundled) {
+    return res.json({ status: 'ok', database: 'unconfigured', source: 'bundled' });
+  }
   const connected = mongoose.connection.readyState === 1;
   res.status(connected ? 200 : 503).json({
     status: connected ? 'ok' : 'degraded',
