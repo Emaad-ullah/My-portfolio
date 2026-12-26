@@ -1,0 +1,22 @@
+{
+  "name": "emaad-portfolio",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,yellow \"npm run dev -w client\" \"npm run dev -w server\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server",
+    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" \"shared/*.js\" \"*.json\" \"client/*.js\"",
+    "format:check": "prettier --check \"client/src/**/*.{js,jsx,css}\" \"server/**/*.js\" \"shared/*.js\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.1"
+  }
+}

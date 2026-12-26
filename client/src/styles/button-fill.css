@@ -1,0 +1,52 @@
+/* Only the color layer is clipped. Focus outlines and tool labels stay visible. */
+:where([data-filling]) {
+  position: relative;
+  isolation: isolate;
+  --fill-time: 560ms;
+  animation: button-ink var(--fill-time) step-end;
+}
+[data-filling]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--red);
+  animation: button-fill var(--fill-time) cubic-bezier(0.22, 0.38, 0.24, 1);
+}
+@keyframes button-fill {
+  0% {
+    clip-path: circle(0 at var(--fill-origin));
+  }
+  52%,
+  72% {
+    clip-path: circle(var(--fill-radius) at var(--fill-origin));
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  100% {
+    clip-path: circle(var(--fill-radius) at var(--fill-origin));
+    opacity: 0;
+  }
+}
+@keyframes button-ink {
+  14% {
+    color: var(--ink);
+  }
+  84% {
+    color: var(--ink);
+    animation-timing-function: step-start;
+  }
+}
+.hero-services [data-filling] .hero-icon,
+.project-index [data-filling] .mono,
+.service-list [data-filling] svg {
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button:enabled, a, summary):not([aria-disabled='true']):active {
+    background: var(--red);
+    color: var(--ink);
+  }
+}

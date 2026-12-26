@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="1040" height="2880" viewBox="0 0 520 1440">
+  <defs>
+    <!-- The pitch of the perforations divides each 360-unit frame exactly. -->
+    <pattern id="perf" width="32" height="40" patternUnits="userSpaceOnUse">
+      <path fill="#252420" fill-rule="evenodd"
+        d="M0 0h32v40H0z M11 11h10q2 0 2 2v14q0 2-2 2H11q-2 0-2-2V13q0-2 2-2"/>
+    </pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <circle cx="2" cy="2" r="1.15" fill="#24231e"/>
+    </pattern>
+    <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0v4" stroke="#24231e" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="graph" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 22V0H22" stroke="#24231e" stroke-width="1" opacity=".2" fill="none"/>
+    </pattern>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="grain" width="150" height="150" patternUnits="userSpaceOnUse">
+      <rect width="150" height="150" filter="url(#noise)" opacity=".48"/>
+    </pattern>
+    <g id="stock">
+      <rect x="32" width="456" height="360" fill="#252420"/>
+      <rect width="32" height="360" fill="url(#perf)"/>
+      <rect width="32" height="360" fill="url(#perf)" transform="translate(488)"/>
+      <g fill="#e3ab68">
+        <path d="M56 10v10l8-5zM449 10v10l8-5zM255 345h10l-5 7z"/>
+        <path d="M99 13h22v3H99zM399 13h22v3h-22z" opacity=".7"/>
+        <text x="260" y="18" font-family="monospace" text-anchor="middle" font-size="9.5"
+          letter-spacing="2.4">EMAAD / PRINCIPLES</text>
+      </g>
+    </g>
+    <g id="registration" stroke="#252420" stroke-width="1.6">
+      <path d="M49 50h18m-9-9v18M453 50h18m-9-9v18M49 310h18m-9-9v18M453 310h18m-9-9v18"/>
+    </g>
+    <path id="spark" d="M0-18Q1 0 15 0Q1 0 0 18Q-1 0-15 0Q-1 0 0-18Z" fill="#24231e"/>
+    <g id="plate" stroke="#24231e" stroke-width="3" stroke-linejoin="round">
+      <path d="M-130 0v18L0 81l130-63V0Z" fill="#24231e"/>
+      <path d="M-130 0v18L0 81V60Z" fill="#f6f0d9"/>
+      <path d="M-130 0v18L0 81V60Z" fill="url(#lines)"/>
+      <path d="M-130 0 0-63 130 0 0 63Z"/>
+      <path d="M15 62v7m7-11v7m7-10v7m7-10v7" stroke="#f6f0d9" stroke-width="2.4"/>
+    </g>
+  </defs>
+
+  <!-- 01 / Define the task -->
+  <g>
+    <use xlink:href="#stock"/>
+    <rect x="32" y="28" width="456" height="304" rx="4" fill="#e6dcbf"/>
+    <use xlink:href="#registration"/>
+    <ellipse cx="235" cy="289" rx="138" ry="19" fill="url(#dots)" opacity=".85"/>
+    <g transform="translate(221 183) rotate(-16) scale(.88 1)" stroke="#24231e" stroke-width="3">
+      <circle cx="-15" cy="2" r="117" fill="#24231e"/>
+      <circle r="117" fill="#f9f2dc"/>
+      <circle r="100" fill="#ef5327"/>
+      <circle r="79" fill="#f9f2dc"/>
+      <circle r="58" fill="#ef5327"/>
+      <circle r="37" fill="#f9f2dc"/>
+      <circle r="16" fill="#24231e"/>
+      <path d="M0 0l87-25 16-28Z" fill="url(#dots)" stroke="none"/>
+    </g>
+    <g transform="translate(221 183) rotate(-32)" stroke="#24231e" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0 44-16h189q5 0 5 5v22q0 5-5 5H44Z" fill="#f4e3bc"/>
+      <path d="M44-16h158v32H44l5-10-6-7 6-7Z" fill="#ee4d24"/>
+      <path d="M45 0h157v16H44l5-10Z" fill="url(#lines)" stroke="none"/>
+      <path d="M49-8h153M49 6h153" stroke-width="2"/>
+      <path d="M0 0 17-6V6Z" fill="#24231e"/>
+      <path d="M202-16h17v32h-17z" fill="url(#lines)"/>
+      <path d="M219-16h14q5 0 5 5v22q0 5-5 5h-14Z" fill="#24231e"/>
+    </g>
+    <path d="m325 84 59-37m-12 70 62-39m-60 47 28-17" fill="none" stroke="#24231e" stroke-width="2"/>
+    <use xlink:href="#spark" transform="translate(102 93)"/>
+    <use xlink:href="#spark" transform="translate(389 218) scale(1.2)"/>
+    <use xlink:href="#spark" transform="translate(415 192) scale(.56)"/>
+  </g>
+
+  <!-- 02 / Keep changes local -->
+  <g transform="translate(0 360)">
+    <use xlink:href="#stock"/>
+    <rect x="32" y="28" width="456" height="304" rx="4" fill="#c7cfb9"/>
+    <rect x="32" y="28" width="456" height="304" fill="url(#graph)"/>
+    <use xlink:href="#registration"/>
+    <g transform="translate(260 0)">
+      <path d="m-147 245 130-63 130 63-130 63Z" fill="url(#dots)"/>
+      <use xlink:href="#plate" y="222" fill="#fcf4da"/>
+      <use xlink:href="#plate" y="173" fill="#f4562b"/>
+      <path d="M-130 126v47M130 126v47M0 204v30" stroke="#24231e" stroke-width="2.4" stroke-dasharray="5 5"/>
+      <use xlink:href="#plate" y="111" fill="#fcf4da"/>
+      <g transform="translate(0 110)" stroke="#24231e" stroke-width="2.5">
+        <path d="m-66 0 66-32 66 32L0 32Z" fill="url(#dots)"/>
+        <path d="m-42 0 42-20 42 20L0 20Z" fill="#f4562b"/>
+      </g>
+    </g>
+    <g stroke="#24231e" stroke-width="2.4" fill="none">
+      <path d="M114 181H76m14-12-14 12 14 12M404 181h38m-14-12 14 12-14 12"/>
+    </g>
+    <use xlink:href="#spark" transform="translate(115 91) scale(.9)"/>
+    <use xlink:href="#spark" transform="translate(403 265) scale(.66)"/>
+  </g>
+
+  <!-- 03 / Design for mistakes -->
+  <g transform="translate(0 720)">
+    <use xlink:href="#stock"/>
+    <rect x="32" y="28" width="456" height="304" rx="4" fill="#c3d1d5"/>
+    <use xlink:href="#registration"/>
+    <g transform="rotate(-6 260 180)" stroke="#24231e" stroke-width="3.5" stroke-linejoin="round">
+      <rect x="100" y="90" width="290" height="191" rx="9" fill="url(#dots)"/>
+      <rect x="114" y="78" width="290" height="191" rx="8" fill="#24231e"/>
+      <rect x="120" y="72" width="290" height="191" rx="7" fill="#faf2da"/>
+      <path d="M120 107h290M218 84h173m-173 7h173m-173 7h173" stroke-width="2.5"/>
+      <circle cx="141" cy="90" r="6" fill="#ef5327"/>
+      <circle cx="162" cy="90" r="6" fill="none"/>
+      <circle cx="183" cy="90" r="6" fill="none"/>
+      <path d="M150 144h102m-102 18h79m-79 18h91m-91 18h71m-71 18h70" stroke-width="5"/>
+      <circle cx="323" cy="185" r="56" fill="#24231e"/>
+      <circle cx="327" cy="181" r="56" fill="#ef5327"/>
+      <path d="M302 175a26 26 0 1 1 9 26" fill="none" stroke="#faf2da" stroke-width="9"/>
+      <path d="m283 161 19 29 22-27Z" fill="#faf2da" stroke="none"/>
+      <path d="m342 199 13 83 22-24 24 32 14-10-23-32 32-8Z" fill="#24231e"/>
+      <path d="m348 195 13 83 22-24 24 32 14-10-23-32 32-8Z" fill="#faf2da"/>
+    </g>
+    <use xlink:href="#spark" transform="translate(86 158) scale(.84)"/>
+    <use xlink:href="#spark" transform="translate(443 93)"/>
+  </g>
+
+  <!-- 04 / Plan for exceptions -->
+  <g transform="translate(0 1080)">
+    <use xlink:href="#stock"/>
+    <rect x="32" y="28" width="456" height="304" rx="4" fill="#eac3a8"/>
+    <rect x="32" y="28" width="456" height="304" fill="url(#graph)"/>
+    <use xlink:href="#registration"/>
+    <g stroke="#24231e" fill="none" stroke-linejoin="round">
+      <path d="M112 181h96c69 0 28-82 105-82h60M208 181c69 0 28 82 105 82h60" stroke-width="12"/>
+      <path d="M112 177h96c69 0 28-82 105-82h60M208 177c69 0 28 82 105 82h60"
+        stroke="#fcf5dc" stroke-width="4"/>
+      <g stroke-width="3.5">
+        <rect x="75" y="148" width="66" height="66" rx="8" fill="url(#dots)"/>
+        <rect x="81" y="142" width="66" height="66" rx="8" fill="#fcf5dc"/>
+        <path d="M105 160v30l23-15Z" fill="#24231e"/>
+        <path d="m202 132 45 45-45 45-45-45Z" fill="#24231e"/>
+        <path d="m208 126 45 45-45 45-45-45Z" fill="#fcf5dc"/>
+        <circle cx="208" cy="171" r="13" fill="url(#dots)"/>
+        <circle cx="376" cy="106" r="49" fill="url(#lines)"/>
+        <circle cx="382" cy="100" r="49" fill="#24231e"/>
+        <path d="m358 100 17 17 33-35" stroke="#fcf5dc" stroke-width="10"/>
+        <path d="m369 201-59 101h118Z" fill="#24231e"/>
+        <path d="m376 195-59 101h118Z" fill="#ef5327"/>
+        <path d="M376 227v33" stroke-width="12"/>
+        <circle cx="376" cy="277" r="5" fill="#24231e"/>
+      </g>
+    </g>
+    <path d="m324 194-18-18m34 9-6-20m-20 45-23-7" stroke="#24231e" stroke-width="3"/>
+    <use xlink:href="#spark" transform="translate(141 77)"/>
+    <use xlink:href="#spark" transform="translate(195 272) scale(.75)"/>
+  </g>
+
+  <g fill="#e3ab68" font-family="monospace" font-size="12" letter-spacing="1">
+    <text x="32" y="19">01</text><text x="464" y="19">01A</text>
+    <text x="32" y="379">02</text><text x="464" y="379">02A</text>
+    <text x="32" y="739">03</text><text x="464" y="739">03A</text>
+    <text x="32" y="1099">04</text><text x="464" y="1099">04A</text>
+  </g>
+  <rect width="456" height="1440" x="32" fill="url(#grain)" opacity=".56"/>
+</svg>

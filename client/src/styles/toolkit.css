@@ -1,0 +1,225 @@
+.stack {
+  background: var(--ink);
+  color: var(--paper);
+  --focus: var(--red);
+  --line: #484843;
+}
+.stack ::selection {
+  color: var(--ink);
+  background: var(--paper);
+}
+.toolkit-browser {
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  gap: 4%;
+  align-items: center;
+  margin-top: var(--gap);
+}
+.toolkit-tabs {
+  border-top: var(--rule);
+}
+.toolkit-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding-block: clamp(13px, 1.38vw, 22px);
+  font-size: clamp(18px, 1.52vw, 24px);
+  letter-spacing: -0.03em;
+  color: #c1c0b8;
+  border-bottom: var(--rule);
+  transition: color var(--fast);
+}
+.toolkit-tabs button[aria-selected='true'] {
+  color: var(--red);
+}
+.toolkit-tabs button:hover {
+  color: var(--paper);
+}
+.toolkit-tabs button svg {
+  opacity: 0;
+}
+.toolkit-tabs button[aria-selected='true'] svg {
+  opacity: 1;
+}
+.toolkit-panel {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  gap: 7%;
+  align-items: center;
+}
+.stack-diagram {
+  width: 100%;
+  color: #a5a599;
+  overflow: visible;
+  justify-self: center;
+}
+.layer,
+.connection {
+  transition:
+    color var(--medium),
+    transform var(--medium);
+  transform-origin: center;
+}
+.layer .edge,
+.layer .surface,
+.connection circle,
+.connection rect {
+  fill: var(--ink);
+}
+.layer .solid {
+  fill: currentColor;
+}
+.layer.active {
+  color: var(--red);
+  transform: translateY(-8px);
+}
+.layer.active .surface,
+.layer.active .edge {
+  fill: #382219;
+}
+.connection {
+  color: #73736b;
+  stroke-dasharray: 5 5;
+}
+.connection rect,
+.connection circle {
+  stroke-dasharray: none;
+}
+.connection.active {
+  color: var(--red);
+  stroke-width: 3;
+}
+.connection.active circle,
+.connection.active rect {
+  fill: var(--red);
+}
+.connection.active path {
+  animation: transfer 1s linear 2;
+}
+@keyframes transfer {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+.toolkit-panel-intro {
+  animation: expose var(--medium);
+}
+.toolkit-panel h3 {
+  font-size: clamp(26px, 2.4vw, 38px);
+  font-weight: 500;
+}
+.toolkit-panel p {
+  margin-block: 18px 26px;
+  color: #c8c7be;
+  font-size: clamp(16px, 1.26vw, 20px);
+  max-width: 40ch;
+}
+.toolkit-panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.toolkit-panel li {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+@media (max-width: 940px) {
+  .toolkit-browser {
+    grid-template-columns: 25% 1fr;
+  }
+  .toolkit-panel {
+    grid-template-columns: 40% minmax(0, 1fr);
+    gap: 5%;
+  }
+  .toolkit-panel ul {
+    gap: 6px 12px;
+  }
+}
+@media (max-width: 790px) {
+  .toolkit-browser {
+    display: block;
+  }
+  .toolkit-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+    border-top: none;
+    border-bottom: var(--rule);
+    padding-bottom: 12px;
+  }
+  .toolkit-tabs button {
+    font-size: 17px;
+    padding: 6px 0;
+    min-height: 44px;
+    width: auto;
+    border: none;
+  }
+  .toolkit-tabs button svg {
+    display: none;
+  }
+  .toolkit-tabs button[aria-selected='true'] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .toolkit-panel {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 580px) {
+  .toolkit-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .stack-diagram {
+    width: min(62vw, 240px);
+  }
+  .toolkit-panel p {
+    margin-block: 14px 20px;
+  }
+  .toolkit-tabs {
+    gap: 0 18px;
+  }
+  .toolkit-tabs button {
+    font-size: 16px;
+  }
+}
+.stack-notes {
+  margin-top: var(--gap);
+  border-top: var(--rule);
+}
+.stack-notes summary {
+  font-weight: 500;
+  cursor: pointer;
+  font-size: clamp(17px, 1.45vw, 22px);
+  letter-spacing: -0.03em;
+  padding: 22px 0 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.stack-notes summary::-webkit-details-marker {
+  display: none;
+}
+.stack-notes summary::before {
+  content: '+';
+  font-size: 1.4em;
+  line-height: 1;
+  color: var(--red);
+}
+.stack-notes[open] summary::before {
+  content: '−';
+}
+.stack-notes p {
+  max-width: 62ch;
+  color: #c8c7be;
+  margin-top: 18px;
+  font-size: clamp(16px, 1.25vw, 20px);
+}
+.stack-notes code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9em;
+  color: var(--paper);
+}

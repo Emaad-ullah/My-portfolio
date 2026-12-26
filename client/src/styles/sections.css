@@ -1,0 +1,106 @@
+.services,
+.about {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: var(--gap);
+  border-top: var(--rule);
+}
+.services .text-link {
+  margin-top: 18px;
+}
+.service-list {
+  border-top: 1px solid;
+}
+.service-list article {
+  border-bottom: var(--rule);
+}
+.service-list button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(20px, 1.8vw, 28px) 0;
+  font-size: clamp(22px, 2.3vw, 36px);
+  font-weight: 500;
+  transition: color var(--fast);
+}
+.service-list button:hover {
+  color: var(--rust);
+}
+.service-list svg {
+  width: 0.82em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.service-list svg path:last-child {
+  transition: transform var(--medium);
+  transform-origin: center;
+}
+.service-list [aria-expanded='true'] svg {
+  color: var(--red);
+}
+.service-list [aria-expanded='true'] svg path:last-child {
+  transform: rotate(90deg);
+}
+.service-detail {
+  padding: 0 4% 32px 0;
+  animation: expose var(--medium);
+}
+.service-detail p,
+.about #process {
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: clamp(17px, 1.37vw, 21px);
+}
+.service-detail ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 20px;
+}
+.service-detail li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  letter-spacing: 0;
+}
+.service-detail li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+}
+.about .intro {
+  font-size: clamp(23px, 2.45vw, 38px);
+  letter-spacing: -0.042em;
+  line-height: 1.25;
+  max-width: 38ch;
+}
+.about #process {
+  margin-top: 28px;
+  scroll-margin-top: 32px;
+}
+@media (max-width: 800px) {
+  .services,
+  .about {
+    grid-template-columns: 1fr;
+  }
+  .services .text-link {
+    margin-top: 8px;
+  }
+  .service-detail {
+    padding-right: 0;
+  }
+}
+@media (max-width: 400px) {
+  .service-list button {
+    font-size: 20px;
+  }
+  .service-list svg {
+    width: 20px;
+  }
+}
