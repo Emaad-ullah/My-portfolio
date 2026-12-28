@@ -57,14 +57,11 @@
   border-radius: 18% / 15%;
   overflow: hidden;
 }
-.crt-picture,
-.crt-control {
+.crt-picture {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-}
-.crt-picture {
   filter: drop-shadow(0 0 2px #ff5b2045) drop-shadow(0 0 7px #ff400025);
 }
 .crt-picture canvas {
@@ -94,28 +91,6 @@
   inset: 0;
   background: linear-gradient(transparent 40%, #ff6a1614, transparent 58%);
   animation: crt-scan 5s linear infinite;
-}
-.crt-control {
-  place-items: end;
-  padding: 0 9% 7% 0;
-  border-radius: inherit;
-}
-.crt-control:focus-visible {
-  outline-offset: -3px;
-}
-.crt-control svg {
-  width: 10%;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.crt-control:is(:hover, :focus-visible) svg,
-.is-paused .crt-control svg {
-  opacity: 1;
-}
-@media (hover: none) {
-  .crt-control svg {
-    opacity: 0.7;
-  }
 }
 .hero-illustration.is-paused :is(.coffee-steam *, .crt-picture),
 .hero-illustration.is-paused .crt-display::before {

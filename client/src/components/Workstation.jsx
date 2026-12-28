@@ -32,7 +32,6 @@ function CoffeeSteam() {
 export default function Workstation({ preview }) {
   const [art, inView] = useInViewport();
   const [loaded, setLoaded] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [step, setStep] = useState(0);
   const [reduced, setReduced] = useState(
     () => matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -45,11 +44,10 @@ export default function Workstation({ preview }) {
   const reaction = useRef({ scene: null, time: 0 });
   const pointer = useRef({ x: 0, y: 0, moved: -Infinity });
   const gaze = useRef({ x: 0, y: 0 });
-  const playing = loaded && inView && !paused && !reduced;
+  const playing = loaded && inView && !reduced;
   const [idle, duration] = sequence[step];
   const interaction = preview ? (preview.scene ?? 'tool') : greeting ? 'hello' : null;
   const scene = interaction ?? (reduced ? 'face' : idle);
-  const label = paused ? 'Play computer animation' : 'Pause computer animation';
 
   useEffect(() => {
     const query = matchMedia('(prefers-reduced-motion: reduce)');
@@ -141,6 +139,10 @@ export default function Workstation({ preview }) {
         className="crt-display"
         data-scene={scene}
         data-preview={preview ? '' : undefined}
+        onPointerEnter={(event) => {
+          if (playing && event.pointerType === 'mouse') setGreeting(true);
+        }}
+        onPointerLeave={() => setGreeting(false)}
       >
         <div className="crt-picture" aria-hidden="true">
           <canvas ref={canvas} width="96" height="72" />
@@ -148,28 +150,6 @@ export default function Workstation({ preview }) {
             <span className="hero-icon" style={{ maskImage: `url("${preview.icon}")` }} />
           )}
         </div>
-        {!reduced && (
-          <button
-            className="crt-control"
-            type="button"
-            title={label}
-            aria-label={label}
-            onPointerEnter={(event) => {
-              if (playing && event.pointerType === 'mouse') setGreeting(true);
-            }}
-            onPointerLeave={() => {
-              if (!paused) setGreeting(false);
-            }}
-            onClick={(event) => {
-              if (paused) setGreeting(event.nativeEvent.pointerType === 'touch');
-              setPaused(!paused);
-            }}
-          >
-            <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
-              <path d={paused ? 'M3 2v12l11-6z' : 'M3 2h4v12H3zM10 2h4v12h-4z'} />
-            </svg>
-          </button>
-        )}
       </div>
     </div>
   );
